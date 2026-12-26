@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0
+## 1.0.0
 
 Pilotage par les assistants (ReefKit Tools, MCP et ligne de commande), sans second moteur de temps.
 
@@ -23,7 +23,7 @@ Pilotage par les assistants (ReefKit Tools, MCP et ligne de commande), sans seco
   `platform/detach.py`, `ui/remote_port.py` ; `JELLYTIMER_NO_AUDIO=1` enregistre les sons au lieu de les jouer (essais
   automatiques) ; `app.status` donne le `pid`.
 
-## 1.0.0
+### Fonctions principales
 
 Première version de JellyTimer, minuteurs, chronomètre, alarmes et sessions de ReefKit, 100 % local.
 

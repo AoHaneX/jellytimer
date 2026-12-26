@@ -1,6 +1,6 @@
 # Intégration avec ReefKit Tools (MCP et CLI)
 
-Depuis la version 1.1.0, un assistant peut piloter **le vrai JellyTimer** par ReefKit Tools (connecteur `jellytimer`, 12 outils
+Depuis la version 1.0.0, un assistant peut piloter **le vrai JellyTimer** par ReefKit Tools (connecteur `jellytimer`, 12 outils
 MCP et groupe `reefkit-tools jellytimer`). ReefKit Tools ne contient ni horloge ni minuteur : il envoie des demandes à
 l'application, qui reste la seule à compter le temps, à sonner et à écrire dans sa base.
 
@@ -14,7 +14,7 @@ assistant ─MCP─▶ ReefKit Tools ─ JellyTimer.exe --api requête.json rép
 
 | Élément | Valeur |
 | --- | --- |
-| Marqueur lu **sans lancer** l'application | `_internal\jellytimer\assets\agent.json` (`{"api": 1, "version": "1.1.0"}`), à côté de `JellyTimer.exe` ; testé : il égale `__version__` |
+| Marqueur lu **sans lancer** l'application | `_internal\jellytimer\assets\agent.json` (`{"api": 1, "version": "1.0.0"}`), à côté de `JellyTimer.exe` ; testé : il égale `__version__` |
 | Ligne de commande | `JellyTimer.exe --api REQUÊTE.json RÉPONSE.json` (développement : `python -m jellytimer --api …`) |
 | Requête | `{"api": 1, "op": "domaine.action", "args": {…}, "start_app": bool, "timeout_s": n}` |
 | Réponse | `{"ok": true, "result": {…}}` ou `{"ok": false, "error": {"code", "message", "data"}}` ; `started_app` et `pid` si l'application a été démarrée pour la demande |
