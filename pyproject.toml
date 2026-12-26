@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jellytimer"
+dynamic = ["version"]
+description = "Local-first timers, stopwatch, alarms, Pomodoro and custom time programs for Windows (ReefKit suite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND LicenseRef-JellyTimer-Assets AND OFL-1.1"
+license-files = ["LICENSE", "src/jellytimer/assets/licenses/*.txt"]
+# miniaudio decodes MP3/FLAC/OGG for the waveform only. No pywin32, no QtMultimedia: Win32 (MCI audio, hotkeys, registry) goes through ctypes and winreg.
+dependencies = ["PySide6-Essentials>=6.8,<7", "miniaudio>=1.60,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1", "mypy>=1.13"]
+audit = ["bandit>=1.9,<2", "pip-audit>=2.10,<3"]
+build = ["pyinstaller>=6.11,<7", "Pillow>=11,<14"]
+
+[project.gui-scripts]
+jellytimer = "jellytimer.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "jellytimer.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jellytimer = ["assets/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["build", "dist", "release"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/jellytimer"]
+warn_unused_ignores = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["jellytimer.ui.*"]
+ignore_errors = true
+
+# The pages are checked (bodies of untyped functions too); the rest of the interface is still to do.
+[[tool.mypy.overrides]]
+module = ["jellytimer.ui.pages.*"]
+ignore_errors = false
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = ["miniaudio"]
+ignore_missing_imports = true  # no type stubs

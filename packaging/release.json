@@ -1,0 +1,31 @@
+{
+  "convention": 1,
+  "id": "jellytimer",
+  "appName": "JellyTimer",
+  "displayName": "JellyTimer",
+  "repository": "AoHaneX/jellytimer",
+  "executable": "JellyTimer.exe",
+  "installer": true,
+  "versionSources": [
+    {
+      "file": "src/jellytimer/__init__.py",
+      "pattern": "^__version__ = \"([^\"]+)\""
+    }
+  ],
+  "changelog": "CHANGELOG.md",
+  "userData": [
+    {
+      "path": "%LOCALAPPDATA%\\BlueShrimp\\JellyTimer",
+      "content": "Alarmes, programmes, bibliothèque de sons importés, préférences, minuteurs actifs et historique"
+    },
+    {
+      "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (valeur JellyTimer)",
+      "content": "Lancement au démarrage, seulement s'il est activé ; retiré par la désinstallation"
+    }
+  ],
+  "notes": [
+    "Aucune donnée n'est envoyée : pas de compte, pas de réseau, pas de télémétrie.",
+    "Les alarmes ne sonnent que si JellyTimer est lancé (zone de notification comprise) et que le PC est allumé et non en veille.",
+    "Avec ReefKit Tools, un assistant peut piloter JellyTimer ; Paramètres → Assistants IA (coché par défaut) permet de l'interdire."
+  ]
+}
